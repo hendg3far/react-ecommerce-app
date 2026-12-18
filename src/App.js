@@ -1,11 +1,7 @@
-import { FiShoppingCart } from "react-icons/fi";
+import AppRoutes from "./routes/AppRoutes";
 
 function App() {
-  return (
-    <h1 className="flex items-center gap-2 p-8 text-3xl font-bold text-indigo-600">
-      <FiShoppingCart /> E-commerce
-    </h1>
-  );
+  return <AppRoutes />;
 }
 
 export default App;
