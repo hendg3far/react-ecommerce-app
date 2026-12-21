@@ -35,3 +35,13 @@ export const getSortedProducts = async ({
   });
   return data;
 };
+
+export const getProductsByCategory = async (
+  slug,
+  { limit = 12, skip = 0 } = {},
+) => {
+  const { data } = await client.get(`/products/category/${slug}`, {
+    params: { limit, skip },
+  });
+  return data;
+};

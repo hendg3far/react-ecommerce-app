@@ -1,6 +1,7 @@
 import { FaStar } from "react-icons/fa";
 import { Link } from "react-router-dom";
 import { formatPrice } from "../../utils/formatPrice";
+import { getFinalPrice } from "../../utils/getFinalPrice";
 
 function ProductCard({ product }) {
   const {
@@ -15,7 +16,7 @@ function ProductCard({ product }) {
   } = product;
 
   const hasDiscount = discountPercentage >= 1;
-  const finalPrice = price * (1 - discountPercentage / 100);
+  const finalPrice = getFinalPrice(price, discountPercentage);
 
   return (
     <article className="group flex flex-col overflow-hidden rounded-xl bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-md">
