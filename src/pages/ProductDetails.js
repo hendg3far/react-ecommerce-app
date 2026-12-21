@@ -7,6 +7,7 @@ import { getFinalPrice } from "../utils/getFinalPrice";
 import ImageGallery from "../components/products/ImageGallery";
 import Spinner from "../components/ui/Spinner";
 import ErrorMessage from "../components/ui/ErrorMessage";
+import AddToCartButton from "../components/products/AddToCartButton";
 
 function ProductDetails() {
   const { id } = useParams();
@@ -118,6 +119,8 @@ function ProductDetails() {
           </p>
 
           <p className="mt-5 leading-relaxed text-gray-700">{description}</p>
+
+          <AddToCartButton product={product} />
 
           <ul className="mt-5 space-y-1 text-sm text-gray-600">
             {warrantyInformation && <li>🛡️ {warrantyInformation}</li>}

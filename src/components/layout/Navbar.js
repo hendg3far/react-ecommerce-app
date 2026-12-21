@@ -1,6 +1,10 @@
 import { useState } from "react";
-import { Link, NavLink } from "react-router-dom";
+import { Link, NavLink, useNavigate } from "react-router-dom";
+import { useDispatch, useSelector } from "react-redux";
 import { FiMenu, FiX, FiShoppingCart } from "react-icons/fi";
+import { logout } from "../../store/authSlice";
+import { clearAuth } from "../../utils/storage";
+import { selectCartCount } from "../../store/cartSlice";
 
 const links = [
   { to: "/", label: "Home" },
@@ -14,6 +18,19 @@ const linkClass = ({ isActive }) =>
 
 function Navbar() {
   const [open, setOpen] = useState(false);
+
+  const user = useSelector((state) => state.auth.user);
+  const cartCount = useSelector(selectCartCount);
+
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+
+  const handleLogout = () => {
+    clearAuth();
+    dispatch(logout());
+    setOpen(false);
+    navigate("/");
+  };
 
   return (
     <header className="sticky top-0 z-40 border-b bg-white shadow-sm">
@@ -38,18 +55,46 @@ function Navbar() {
         <div className="flex items-center gap-2">
           <Link
             to="/cart"
-            className="rounded-md p-2 text-gray-700 transition hover:bg-gray-100"
-            aria-label="Cart"
+            className="relative rounded-md p-2 text-gray-700 transition hover:bg-gray-100"
+            aria-label={`Cart, ${cartCount} items`}
           >
             <FiShoppingCart size={22} />
+            {cartCount > 0 && (
+              <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-red-500 px-1 text-xs font-bold text-white">
+                {cartCount}
+              </span>
+            )}
           </Link>
 
-          <Link
-            to="/login"
-            className="hidden rounded-md bg-indigo-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-indigo-500 md:block"
-          >
-            Login
-          </Link>
+          {user ? (
+            <div className="hidden items-center gap-3 md:flex">
+              <div className="flex items-center gap-2">
+                {user.image && (
+                  <img
+                    src={user.image}
+                    alt=""
+                    className="h-8 w-8 rounded-full bg-gray-100"
+                  />
+                )}
+                <span className="text-sm font-medium">
+                  Hi, {user.firstName || user.username}
+                </span>
+              </div>
+              <button
+                onClick={handleLogout}
+                className="rounded-md border border-gray-300 px-4 py-2 text-sm font-medium transition hover:bg-gray-100"
+              >
+                Sign out
+              </button>
+            </div>
+          ) : (
+            <Link
+              to="/login"
+              className="hidden rounded-md bg-indigo-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-indigo-500 md:block"
+            >
+              Login
+            </Link>
+          )}
 
           <button
             onClick={() => setOpen(!open)}
@@ -64,7 +109,7 @@ function Navbar() {
 
       {open && (
         <ul className="flex flex-col gap-1 border-t px-4 py-3 md:hidden">
-          {[...links, { to: "/login", label: "Login" }].map((l) => (
+          {links.map((l) => (
             <li key={l.to}>
               <NavLink
                 to={l.to}
@@ -76,6 +121,30 @@ function Navbar() {
               </NavLink>
             </li>
           ))}
+
+          <li>
+            {user ? (
+              <>
+                <p className="px-3 py-2 text-sm text-gray-500">
+                  Signed in as {user.firstName || user.username}
+                </p>
+                <button
+                  onClick={handleLogout}
+                  className="w-full rounded-md px-3 py-2 text-left text-sm font-medium text-red-600 hover:bg-gray-100"
+                >
+                  Sign out
+                </button>
+              </>
+            ) : (
+              <NavLink
+                to="/login"
+                className={linkClass}
+                onClick={() => setOpen(false)}
+              >
+                Login
+              </NavLink>
+            )}
+          </li>
         </ul>
       )}
     </header>
