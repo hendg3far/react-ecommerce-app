@@ -5,6 +5,7 @@ import { FiMenu, FiX, FiShoppingCart } from "react-icons/fi";
 import { logout } from "../../store/authSlice";
 import { clearAuth, getCart } from "../../utils/storage";
 import { replaceCart, selectCartCount } from "../../store/cartSlice";
+import Logo from "../ui/Logo";
 
 const links = [
   { to: "/", label: "Home" },
@@ -40,7 +41,7 @@ function Navbar() {
           to="/"
           className="font-condensed text-2xl font-bold text-indigo-600"
         >
-          ShopApp
+          <Logo />
         </Link>
 
         <ul className="hidden items-center gap-4 md:flex">
