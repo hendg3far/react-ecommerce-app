@@ -3,8 +3,8 @@ import { Link, NavLink, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { FiMenu, FiX, FiShoppingCart } from "react-icons/fi";
 import { logout } from "../../store/authSlice";
-import { clearAuth } from "../../utils/storage";
-import { selectCartCount } from "../../store/cartSlice";
+import { clearAuth, getCart } from "../../utils/storage";
+import { replaceCart, selectCartCount } from "../../store/cartSlice";
 
 const links = [
   { to: "/", label: "Home" },
@@ -28,6 +28,7 @@ function Navbar() {
   const handleLogout = () => {
     clearAuth();
     dispatch(logout());
+    dispatch(replaceCart(getCart(null)));
     setOpen(false);
     navigate("/");
   };
@@ -68,7 +69,10 @@ function Navbar() {
 
           {user ? (
             <div className="hidden items-center gap-3 md:flex">
-              <div className="flex items-center gap-2">
+              <Link
+                to="/profile"
+                className="flex items-center gap-2 rounded-md px-2 py-1 transition hover:bg-gray-100"
+              >
                 {user.image && (
                   <img
                     src={user.image}
@@ -79,7 +83,7 @@ function Navbar() {
                 <span className="text-sm font-medium">
                   Hi, {user.firstName || user.username}
                 </span>
-              </div>
+              </Link>
               <button
                 onClick={handleLogout}
                 className="rounded-md border border-gray-300 px-4 py-2 text-sm font-medium transition hover:bg-gray-100"
@@ -125,6 +129,13 @@ function Navbar() {
           <li>
             {user ? (
               <>
+                <NavLink
+                  to="/profile"
+                  className={linkClass}
+                  onClick={() => setOpen(false)}
+                >
+                  Profile
+                </NavLink>
                 <p className="px-3 py-2 text-sm text-gray-500">
                   Signed in as {user.firstName || user.username}
                 </p>

@@ -10,6 +10,13 @@ export const store = configureStore({
   },
 });
 
+let prevItems = store.getState().cart.items;
+
 store.subscribe(() => {
-  setCart(store.getState().cart.items);
+  const { cart, auth } = store.getState();
+
+  if (cart.items !== prevItems) {
+    prevItems = cart.items;
+    setCart(cart.items, auth.user?.id);
+  }
 });

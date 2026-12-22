@@ -8,3 +8,8 @@ export const login = async (username, password) => {
   });
   return data;
 };
+
+export const getUserProfile = async (id) => {
+  const { data } = await client.get(`/users/${id}`);
+  return data;
+};

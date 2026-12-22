@@ -3,7 +3,8 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
 import { login } from "../api/authApi";
 import { setCredentials } from "../store/authSlice";
-import { setToken, setUser } from "../utils/storage";
+import { replaceCart } from "../store/cartSlice";
+import { getCart, setToken, setUser } from "../utils/storage";
 
 function Login() {
   const navigate = useNavigate();
@@ -43,6 +44,9 @@ function Login() {
       setToken(accessToken);
       setUser(user);
       dispatch(setCredentials({ user, token: accessToken }));
+      dispatch(replaceCart(getCart(user.id)));
+
+      navigate(from, { replace: true });
 
       navigate(from, { replace: true });
     } catch (err) {

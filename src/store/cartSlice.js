@@ -1,10 +1,10 @@
 import { createSlice } from "@reduxjs/toolkit";
-import { getCart } from "../utils/storage";
+import { getCart, getUser } from "../utils/storage";
 import { getFinalPrice } from "../utils/getFinalPrice";
 
 const cartSlice = createSlice({
   name: "cart",
-  initialState: { items: getCart() },
+  initialState: { items: getCart(getUser()?.id) },
   reducers: {
     addItem(state, action) {
       const { id, title, price, discountPercentage, thumbnail, stock } =
@@ -43,10 +43,14 @@ const cartSlice = createSlice({
     clearCart(state) {
       state.items = [];
     },
+
+    replaceCart(state, action) {
+      state.items = action.payload;
+    },
   },
 });
 
-export const { addItem, removeItem, updateQuantity, clearCart } =
+export const { addItem, removeItem, updateQuantity, clearCart, replaceCart } =
   cartSlice.actions;
 
 export const selectCartItems = (state) => state.cart.items;

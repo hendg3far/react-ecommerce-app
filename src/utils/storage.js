@@ -23,15 +23,15 @@ export const clearAuth = () => {
 };
 
 // Cart storage
-const CART_KEY = "cart";
+const cartKey = (userId) => `cart_${userId ?? "guest"}`;
 
-export const getCart = () => {
+export const getCart = (userId) => {
   try {
-    return JSON.parse(localStorage.getItem(CART_KEY)) || [];
+    return JSON.parse(localStorage.getItem(cartKey(userId))) || [];
   } catch {
     return [];
   }
 };
 
-export const setCart = (items) =>
-  localStorage.setItem(CART_KEY, JSON.stringify(items));
+export const setCart = (items, userId) =>
+  localStorage.setItem(cartKey(userId), JSON.stringify(items));
